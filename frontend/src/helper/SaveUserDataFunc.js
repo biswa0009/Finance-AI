@@ -1,7 +1,8 @@
 
 export default async function SaveUserDataFunc(userData) {
   try {
-    const response = await fetch(`${import.meta.env.VITE_ServerUrl}/api/user/create`, {
+    const serverUrl = import.meta.env.VITE_ServerUrl || "/_backend";
+    const response = await fetch(`${serverUrl}/api/user/create`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'

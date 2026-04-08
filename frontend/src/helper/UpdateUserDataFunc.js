@@ -1,6 +1,7 @@
 export default async function UpdateUserDataFunc(userData) {
   try {
-    const response = await fetch(`${import.meta.env.VITE_ServerUrl}/api/user/update`, {
+    const serverUrl = import.meta.env.VITE_ServerUrl || "/_backend";
+    const response = await fetch(`${serverUrl}/api/user/update`, {
       method: 'POST', // or 'PUT' if you're following REST conventions
       headers: {
         'Content-Type': 'application/json'

@@ -1,6 +1,7 @@
 export default async function GetUserDataFunc(email) {
   try {
-    const response = await fetch(`${import.meta.env.VITE_ServerUrl}/api/user?email=${email}`, {
+    const serverUrl = import.meta.env.VITE_ServerUrl || "/_backend";
+    const response = await fetch(`${serverUrl}/api/user?email=${email}`, {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json'

@@ -1,6 +1,7 @@
 export default async function SendMailFunc(mailData) {
   try {
-    const response = await fetch(`${import.meta.env.VITE_ServerUrl}/api/sendmail`, {
+    const serverUrl = import.meta.env.VITE_ServerUrl || "/_backend";
+    const response = await fetch(`${serverUrl}/api/sendmail`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
